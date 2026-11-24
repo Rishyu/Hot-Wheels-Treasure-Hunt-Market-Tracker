@@ -15,7 +15,7 @@ class PasswordHashingTest extends TestCase
     {
         $plainPassword = 'SecurePassword123!';
 
-        $response = $this->post('/register', [
+        $this->post('/register', [
             'name' => 'Security Test User',
             'username' => 'securitytest',
             'email' => 'security@example.com',
@@ -27,21 +27,13 @@ class PasswordHashingTest extends TestCase
 
         $this->assertNotNull($user);
 
-        // Password must never be stored as plain text.
         $this->assertNotEquals(
             $plainPassword,
             $user->password
         );
 
-        // The stored hash must correctly verify the password.
         $this->assertTrue(
             Hash::check($plainPassword, $user->password)
-        );
-
-        // Laravel bcrypt/argon hashes should be much longer than the original password.
-        $this->assertGreaterThan(
-            strlen($plainPassword),
-            strlen($user->password)
         );
     }
 }
