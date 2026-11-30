@@ -1,26 +1,11 @@
-# -----------------------------
-# Build frontend assets
-# -----------------------------
-FROM node:26-bookworm-slim AS frontend
-
-WORKDIR /app
-
-COPY package*.json ./
-
-RUN if [ -f package-lock.json ]; then npm ci; else npm install; fi
-
-COPY . .
-
-RUN npm run build
-
-
-# -----------------------------
-# Install PHP dependencies
-# -----------------------------
+# --------------------------------
+# 1. Install PHP dependencies
+# --------------------------------
 FROM composer:2 AS vendor
 
 WORKDIR /app
 
+COPY composer.json composer.lock ./
 COPY . .
 
 RUN composer install \
@@ -30,9 +15,28 @@ RUN composer install \
     --optimize-autoloader
 
 
-# -----------------------------
-# Production Laravel container
-# -----------------------------
+# --------------------------------
+# 2. Build frontend assets
+# --------------------------------
+FROM node:26-bookworm-slim AS frontend
+
+WORKDIR /app
+
+COPY package.json package-lock.json ./
+
+RUN npm ci --include=optional
+
+COPY . .
+
+# Tailwind/Flux CSS imports files from Composer's vendor directory.
+COPY --from=vendor /app/vendor /app/vendor
+
+RUN npm run build
+
+
+# --------------------------------
+# 3. Production Laravel container
+# --------------------------------
 FROM php:8.5-apache-bookworm
 
 RUN apt-get update && apt-get install -y \
@@ -44,7 +48,6 @@ RUN apt-get update && apt-get install -y \
         intl \
         zip \
         bcmath \
-        opcache \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/*
 
@@ -64,7 +67,6 @@ RUN sed -ri \
 WORKDIR /var/www/html
 
 COPY --from=vendor /app /var/www/html
-
 COPY --from=frontend /app/public/build /var/www/html/public/build
 
 COPY docker/start.sh /usr/local/bin/start.sh
