@@ -267,32 +267,62 @@
         @fluxScripts
 
         <style>
-            /* Mobile hamburger/sidebar text contrast */
-            .mobile-sidebar,
-            .mobile-sidebar a,
-            .mobile-sidebar button,
-            .mobile-sidebar span,
-            .mobile-sidebar [data-flux-sidebar-item],
-            .mobile-sidebar [data-flux-sidebar-group] {
+            /*
+            |--------------------------------------------------------------------------
+            | SIDEBAR / HAMBURGER MENU COLOURS
+            |--------------------------------------------------------------------------
+            */
+
+            /* Force white sidebar background */
+            [data-flux-sidebar] {
+                background-color: #ffffff !important;
                 color: #18181b !important;
             }
 
-            /* Section headings such as Navigation / Administrator / Account */
-            .mobile-sidebar [data-flux-heading],
-            .mobile-sidebar [data-flux-sidebar-group-heading] {
+            /*
+            * Flux renders sidebar navigation internally as a navlist.
+            * Force all navigation text/icons to dark zinc.
+            */
+            [data-flux-sidebar] [data-flux-navlist],
+            [data-flux-sidebar] [data-flux-navlist] a,
+            [data-flux-sidebar] [data-flux-navlist] button,
+            [data-flux-sidebar] [data-flux-navlist] span,
+            [data-flux-sidebar] [data-flux-navlist] div,
+            [data-flux-sidebar] [data-flux-navlist] svg {
+                color: #18181b !important;
+            }
+
+            /* Individual sidebar links */
+            [data-flux-sidebar] [data-flux-navlist-item] {
+                color: #18181b !important;
+            }
+
+            [data-flux-sidebar] [data-flux-navlist-item] * {
+                color: #18181b !important;
+            }
+
+            /*
+            * Group headings:
+            * Navigation
+            * Administrator
+            * Account
+            */
+            [data-flux-sidebar] [data-flux-navlist] > div > div:first-child {
                 color: #52525b !important;
-                font-weight: 600;
             }
 
-            /* Active/current navigation item */
-            .mobile-sidebar [aria-current="page"] {
+            /*
+            * Current/active page
+            */
+            [data-flux-sidebar] [data-flux-navlist-item][data-current],
+            [data-flux-sidebar] [data-flux-navlist-item][aria-current="page"] {
                 color: #b45309 !important;
-                font-weight: 600;
+                font-weight: 600 !important;
             }
 
-            /* Icons should follow text color */
-            .mobile-sidebar svg {
-                color: currentColor !important;
+            [data-flux-sidebar] [data-flux-navlist-item][data-current] *,
+            [data-flux-sidebar] [data-flux-navlist-item][aria-current="page"] * {
+                color: #b45309 !important;
             }
         </style>
 
