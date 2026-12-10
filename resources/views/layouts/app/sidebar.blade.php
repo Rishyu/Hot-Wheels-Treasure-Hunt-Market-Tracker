@@ -267,64 +267,49 @@
         @fluxScripts
 
         <style>
-            /*
-            |--------------------------------------------------------------------------
-            | SIDEBAR / HAMBURGER MENU COLOURS
-            |--------------------------------------------------------------------------
-            */
+        /*
+        |--------------------------------------------------------------------------
+        | MOBILE SIDEBAR TEXT FIX
+        |--------------------------------------------------------------------------
+        */
 
-            /* Force white sidebar background */
-            [data-flux-sidebar] {
-                background-color: #ffffff !important;
-                color: #18181b !important;
-            }
+        /* Every Flux sidebar/nav item */
+        [data-flux-navlist-item],
+        [data-flux-navlist-item] span,
+        [data-flux-navlist-item] div,
+        [data-flux-navlist-item] svg {
+            color: #18181b !important;
+        }
 
-            /*
-            * Flux renders sidebar navigation internally as a navlist.
-            * Force all navigation text/icons to dark zinc.
-            */
-            [data-flux-sidebar] [data-flux-navlist],
-            [data-flux-sidebar] [data-flux-navlist] a,
-            [data-flux-sidebar] [data-flux-navlist] button,
-            [data-flux-sidebar] [data-flux-navlist] span,
-            [data-flux-sidebar] [data-flux-navlist] div,
-            [data-flux-sidebar] [data-flux-navlist] svg {
-                color: #18181b !important;
-            }
+        /* Links/buttons inside navigation */
+        [data-flux-navlist] a,
+        [data-flux-navlist] button,
+        [data-flux-navlist] a span,
+        [data-flux-navlist] button span,
+        [data-flux-navlist] a svg,
+        [data-flux-navlist] button svg {
+            color: #18181b !important;
+        }
 
-            /* Individual sidebar links */
-            [data-flux-sidebar] [data-flux-navlist-item] {
-                color: #18181b !important;
-            }
+        /* Group headings: Navigation / Administrator / Account */
+        [data-flux-navlist-group] {
+            color: #52525b !important;
+        }
 
-            [data-flux-sidebar] [data-flux-navlist-item] * {
-                color: #18181b !important;
-            }
+        [data-flux-navlist-group] span,
+        [data-flux-navlist-group] button {
+            color: #52525b !important;
+        }
 
-            /*
-            * Group headings:
-            * Navigation
-            * Administrator
-            * Account
-            */
-            [data-flux-sidebar] [data-flux-navlist] > div > div:first-child {
-                color: #52525b !important;
-            }
-
-            /*
-            * Current/active page
-            */
-            [data-flux-sidebar] [data-flux-navlist-item][data-current],
-            [data-flux-sidebar] [data-flux-navlist-item][aria-current="page"] {
-                color: #b45309 !important;
-                font-weight: 600 !important;
-            }
-
-            [data-flux-sidebar] [data-flux-navlist-item][data-current] *,
-            [data-flux-sidebar] [data-flux-navlist-item][aria-current="page"] * {
-                color: #b45309 !important;
-            }
-        </style>
+        /* Current page stays orange */
+        [data-flux-navlist-item][data-current],
+        [data-flux-navlist-item][aria-current="page"],
+        [data-flux-navlist-item][data-current] *,
+        [data-flux-navlist-item][aria-current="page"] * {
+            color: #b45309 !important;
+            font-weight: 600 !important;
+        }
+    </style>
 
     </body>
 </html>
