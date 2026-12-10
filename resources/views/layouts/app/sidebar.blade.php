@@ -12,7 +12,7 @@
         <flux:sidebar
             sticky
             collapsible="mobile"
-            class="border-e border-zinc-200 bg-white text-zinc-900"
+            class="mobile-sidebar border-e border-zinc-200 bg-white text-zinc-900"
         >
             <flux:sidebar.header>
                 <x-app-logo
@@ -265,6 +265,36 @@
 
 
         @fluxScripts
+
+        <style>
+            /* Mobile hamburger/sidebar text contrast */
+            .mobile-sidebar,
+            .mobile-sidebar a,
+            .mobile-sidebar button,
+            .mobile-sidebar span,
+            .mobile-sidebar [data-flux-sidebar-item],
+            .mobile-sidebar [data-flux-sidebar-group] {
+                color: #18181b !important;
+            }
+
+            /* Section headings such as Navigation / Administrator / Account */
+            .mobile-sidebar [data-flux-heading],
+            .mobile-sidebar [data-flux-sidebar-group-heading] {
+                color: #52525b !important;
+                font-weight: 600;
+            }
+
+            /* Active/current navigation item */
+            .mobile-sidebar [aria-current="page"] {
+                color: #b45309 !important;
+                font-weight: 600;
+            }
+
+            /* Icons should follow text color */
+            .mobile-sidebar svg {
+                color: currentColor !important;
+            }
+        </style>
 
     </body>
 </html>

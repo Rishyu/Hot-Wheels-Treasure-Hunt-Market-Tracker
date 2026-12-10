@@ -1,5 +1,5 @@
 <x-layouts::auth :title="__('Confirm password')">
-    <div class="flex flex-col gap-6 text-zinc-900">
+    <div class="password-confirm-page flex flex-col gap-6 text-zinc-900">
         <style>
             .password-confirm-page label,
             .password-confirm-page [data-flux-label],
