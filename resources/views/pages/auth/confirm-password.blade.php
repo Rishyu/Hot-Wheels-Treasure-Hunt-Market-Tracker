@@ -1,5 +1,24 @@
 <x-layouts::auth :title="__('Confirm password')">
-    <div class="flex flex-col gap-6">
+    <div class="flex flex-col gap-6 text-zinc-900">
+        <style>
+            .password-confirm-page label,
+            .password-confirm-page [data-flux-label],
+            .password-confirm-page [data-flux-heading],
+            .password-confirm-page [data-flux-subheading] {
+                color: #27272a !important;
+            }
+
+            .password-confirm-page input {
+                color: #18181b !important;
+                background-color: #ffffff !important;
+                border-color: #a1a1aa !important;
+            }
+
+            .password-confirm-page input::placeholder {
+                color: #71717a !important;
+                opacity: 1;
+            }
+        </style>
         <x-auth-header
             :title="__('Confirm password')"
             :description="__('This is a secure area of the application. Please confirm your password before continuing.')"
