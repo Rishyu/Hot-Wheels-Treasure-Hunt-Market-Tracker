@@ -409,7 +409,8 @@
                         mt-5
                         text-center
                         text-xs
-                        text-slate-500
+                        font-medium
+                        text-slate-700
                     "
                 >
                     Hot Wheels Treasure Hunt Market Tracker
