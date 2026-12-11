@@ -318,65 +318,79 @@
                 </flux:sidebar.group>
 
 
-                @if(auth()->user()?->isAdministrator())
+                @if (auth()->user()?->isAdministrator())
 
-                    <flux:sidebar.group
-                        :heading="__('Administrator')"
-                        class="!text-slate-600"
-                    >
+                <a
+                    href="{{ route('admin.index') }}"
+                    class="
+                        rounded-lg
+                        px-3
+                        py-2.5
+                        text-sm
+                        font-bold
+                        transition
+                        {{ request()->routeIs('admin.index')
+                            ? 'bg-white/15 text-yellow-300'
+                            : 'text-white hover:bg-white/10'
+                        }}
+                    "
+                >
+                    Admin Dashboard
+                </a>
 
-                        <flux:sidebar.item
-                            icon="shield-check"
-                            :href="route('admin.index')"
-                            :current="request()->routeIs('admin.index')"
-                            class="{{ request()->routeIs('admin.index')
-                                ? '!text-amber-700 [&_*]:!text-amber-700'
-                                : '!text-slate-900 [&_*]:!text-slate-900'
-                            }}"
-                        >
-                            Admin Dashboard
-                        </flux:sidebar.item>
+                <a
+                    href="{{ route('admin.cars.index') }}"
+                    class="
+                        rounded-lg
+                        px-3
+                        py-2.5
+                        text-sm
+                        font-bold
+                        transition
+                        {{ request()->routeIs('admin.cars.*')
+                            ? 'bg-white/15 text-yellow-300'
+                            : 'text-white hover:bg-white/10'
+                        }}
+                    "
+                >
+                    Manage Cars
+                </a>
 
+                <a
+                    href="{{ route('admin.pricing.index') }}"
+                    class="
+                        rounded-lg
+                        px-3
+                        py-2.5
+                        text-sm
+                        font-bold
+                        transition
+                        {{ request()->routeIs('admin.pricing.*')
+                            ? 'bg-white/15 text-yellow-300'
+                            : 'text-white hover:bg-white/10'
+                        }}
+                    "
+                >
+                    Review Pricing
+                </a>
 
-                        <flux:sidebar.item
-                            icon="wrench"
-                            :href="route('admin.cars.index')"
-                            :current="request()->routeIs('admin.cars.*')"
-                            class="{{ request()->routeIs('admin.cars.*')
-                                ? '!text-amber-700 [&_*]:!text-amber-700'
-                                : '!text-slate-900 [&_*]:!text-slate-900'
-                            }}"
-                        >
-                            Manage Cars
-                        </flux:sidebar.item>
-
-
-                        <flux:sidebar.item
-                            icon="check-circle"
-                            :href="route('admin.pricing.index')"
-                            :current="request()->routeIs('admin.pricing.*')"
-                            class="{{ request()->routeIs('admin.pricing.*')
-                                ? '!text-amber-700 [&_*]:!text-amber-700'
-                                : '!text-slate-900 [&_*]:!text-slate-900'
-                            }}"
-                        >
-                            Review Pricing
-                        </flux:sidebar.item>
-
-
-                        <flux:sidebar.item
-                            icon="document-text"
-                            :href="route('admin.logs.index')"
-                            :current="request()->routeIs('admin.logs.*')"
-                            class="{{ request()->routeIs('admin.logs.*')
-                                ? '!text-amber-700 [&_*]:!text-amber-700'
-                                : '!text-slate-900 [&_*]:!text-slate-900'
-                            }}"
-                        >
-                            Error Logs
-                        </flux:sidebar.item>
-
-                    </flux:sidebar.group>
+                <a
+                    href="{{ route('admin.logs.index') }}"
+                    class="
+                        rounded-lg
+                        px-3
+                        py-2.5
+                        text-sm
+                        font-bold
+                        transition
+                        {{ request()->routeIs('admin.logs.*')
+                            ? 'bg-white/15 text-yellow-300'
+                            : 'text-white hover:bg-white/10'
+                        }}
+                    "
+                >
+                    Error Logs
+                </a>
 
                 @endif
 
