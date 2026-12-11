@@ -227,168 +227,189 @@
 
 
     {{-- =====================================================
-         MOBILE SIDEBAR
-    ====================================================== --}}
+     MOBILE SIDEBAR
+        ====================================================== --}}
+        <flux:sidebar
+            collapsible="mobile"
+            sticky
+            class="
+                border-e
+                border-slate-200
+                !bg-white
+                !text-slate-900
+                lg:hidden
+            "
+        >
 
-    <flux:sidebar
-        collapsible="mobile"
-        sticky
-        class="
-            border-e
-            border-slate-200
-            bg-white
-            text-slate-900
-            lg:hidden
-        "
-    >
+            <flux:sidebar.header>
 
-        <flux:sidebar.header>
-
-            <a
-                href="{{ route('dashboard') }}"
-                class="
-                    flex
-                    items-center
-                    px-2
-                    py-2
-                "
-            >
-
-                <img
-                    src="{{ asset(
-                        'images/hot-wheels-market-tracker-logo.png'
-                    ) }}"
-                    alt="Hot Wheels Market Tracker"
-                    class="
-                        h-14
-                        w-auto
-                        object-contain
-                    "
+                <a
+                    href="{{ route('dashboard') }}"
+                    class="flex items-center px-2 py-2"
                 >
+                    <img
+                        src="{{ asset('images/hot-wheels-market-tracker-logo.png') }}"
+                        alt="Hot Wheels Market Tracker"
+                        class="h-14 w-auto object-contain"
+                    >
+                </a>
 
-            </a>
+                <flux:sidebar.collapse
+                    class="!text-slate-900"
+                />
 
-
-            <flux:sidebar.collapse />
-
-        </flux:sidebar.header>
-
-
-        <flux:sidebar.nav>
-
-            <flux:sidebar.group
-                :heading="__('Navigation')"
-            >
-
-                <flux:sidebar.item
-                    icon="home"
-                    :href="route('dashboard')"
-                    :current="request()->routeIs('dashboard')"
-                >
-                    Dashboard
-                </flux:sidebar.item>
+            </flux:sidebar.header>
 
 
-                <flux:sidebar.item
-                    icon="magnifying-glass"
-                    :href="route('cars.index')"
-                    :current="request()->routeIs('cars.*')"
-                >
-                    Browse Cars
-                </flux:sidebar.item>
-
-
-                <flux:sidebar.item
-                    icon="heart"
-                    :href="route('profile.edit') . '#favorites'"
-                >
-                    Favorites
-                </flux:sidebar.item>
-
-
-                <flux:sidebar.item
-                    icon="user"
-                    :href="route('profile.edit')"
-                    :current="request()->routeIs('profile.edit')"
-                >
-                    Profile
-                </flux:sidebar.item>
-
-            </flux:sidebar.group>
-
-
-            @if (auth()->user()?->isAdministrator())
+            <flux:sidebar.nav>
 
                 <flux:sidebar.group
-                    :heading="__('Administrator')"
+                    :heading="__('Navigation')"
+                    class="!text-slate-600"
                 >
 
                     <flux:sidebar.item
-                        icon="shield-check"
-                        :href="route('admin.index')"
-                        :current="request()->routeIs('admin.index')"
+                        icon="home"
+                        :href="route('dashboard')"
+                        :current="request()->routeIs('dashboard')"
+                        class="{{ request()->routeIs('dashboard')
+                            ? '!text-amber-700 [&_*]:!text-amber-700'
+                            : '!text-slate-900 [&_*]:!text-slate-900'
+                        }}"
                     >
-                        Admin Dashboard
+                        Dashboard
                     </flux:sidebar.item>
 
 
                     <flux:sidebar.item
-                        icon="wrench"
-                        :href="route('admin.cars.index')"
-                        :current="request()->routeIs('admin.cars.*')"
+                        icon="magnifying-glass"
+                        :href="route('cars.index')"
+                        :current="request()->routeIs('cars.*')"
+                        class="{{ request()->routeIs('cars.*')
+                            ? '!text-amber-700 [&_*]:!text-amber-700'
+                            : '!text-slate-900 [&_*]:!text-slate-900'
+                        }}"
                     >
-                        Manage Cars
+                        Browse Cars
                     </flux:sidebar.item>
 
 
                     <flux:sidebar.item
-                        icon="check-circle"
-                        :href="route('admin.pricing.index')"
-                        :current="request()->routeIs(
-                            'admin.pricing.*'
-                        )"
+                        icon="heart"
+                        :href="route('profile.edit') . '#favorites'"
+                        class="!text-slate-900 [&_*]:!text-slate-900"
                     >
-                        Review Pricing
+                        Favorites
                     </flux:sidebar.item>
 
 
                     <flux:sidebar.item
-                        icon="document-text"
-                        :href="route('admin.logs.index')"
-                        :current="request()->routeIs('admin.logs.*')"
+                        icon="user"
+                        :href="route('profile.edit')"
+                        :current="request()->routeIs('profile.edit')"
+                        class="{{ request()->routeIs('profile.edit')
+                            ? '!text-amber-700 [&_*]:!text-amber-700'
+                            : '!text-slate-900 [&_*]:!text-slate-900'
+                        }}"
                     >
-                        Error Logs
+                        Profile
                     </flux:sidebar.item>
 
                 </flux:sidebar.group>
 
-            @endif
 
-        </flux:sidebar.nav>
+                @if(auth()->user()?->isAdministrator())
+
+                    <flux:sidebar.group
+                        :heading="__('Administrator')"
+                        class="!text-slate-600"
+                    >
+
+                        <flux:sidebar.item
+                            icon="shield-check"
+                            :href="route('admin.index')"
+                            :current="request()->routeIs('admin.index')"
+                            class="{{ request()->routeIs('admin.index')
+                                ? '!text-amber-700 [&_*]:!text-amber-700'
+                                : '!text-slate-900 [&_*]:!text-slate-900'
+                            }}"
+                        >
+                            Admin Dashboard
+                        </flux:sidebar.item>
 
 
-        <flux:spacer />
+                        <flux:sidebar.item
+                            icon="wrench"
+                            :href="route('admin.cars.index')"
+                            :current="request()->routeIs('admin.cars.*')"
+                            class="{{ request()->routeIs('admin.cars.*')
+                                ? '!text-amber-700 [&_*]:!text-amber-700'
+                                : '!text-slate-900 [&_*]:!text-slate-900'
+                            }}"
+                        >
+                            Manage Cars
+                        </flux:sidebar.item>
 
 
-        <flux:sidebar.nav>
+                        <flux:sidebar.item
+                            icon="check-circle"
+                            :href="route('admin.pricing.index')"
+                            :current="request()->routeIs('admin.pricing.*')"
+                            class="{{ request()->routeIs('admin.pricing.*')
+                                ? '!text-amber-700 [&_*]:!text-amber-700'
+                                : '!text-slate-900 [&_*]:!text-slate-900'
+                            }}"
+                        >
+                            Review Pricing
+                        </flux:sidebar.item>
 
-            <flux:sidebar.group
-                :heading="__('Account')"
-            >
 
-                <flux:sidebar.item
-                    icon="lock-closed"
-                    :href="route('security.edit')"
+                        <flux:sidebar.item
+                            icon="document-text"
+                            :href="route('admin.logs.index')"
+                            :current="request()->routeIs('admin.logs.*')"
+                            class="{{ request()->routeIs('admin.logs.*')
+                                ? '!text-amber-700 [&_*]:!text-amber-700'
+                                : '!text-slate-900 [&_*]:!text-slate-900'
+                            }}"
+                        >
+                            Error Logs
+                        </flux:sidebar.item>
+
+                    </flux:sidebar.group>
+
+                @endif
+
+            </flux:sidebar.nav>
+
+
+            <flux:spacer />
+
+
+            <flux:sidebar.nav>
+
+                <flux:sidebar.group
+                    :heading="__('Account')"
+                    class="!text-slate-600"
                 >
-                    Security
-                </flux:sidebar.item>
 
-            </flux:sidebar.group>
+                    <flux:sidebar.item
+                        icon="lock-closed"
+                        :href="route('security.edit')"
+                        :current="request()->routeIs('security.edit')"
+                        class="{{ request()->routeIs('security.edit')
+                            ? '!text-amber-700 [&_*]:!text-amber-700'
+                            : '!text-slate-900 [&_*]:!text-slate-900'
+                        }}"
+                    >
+                        Security & Password
+                    </flux:sidebar.item>
 
-        </flux:sidebar.nav>
+                </flux:sidebar.group>
 
-    </flux:sidebar>
+            </flux:sidebar.nav>
 
+        </flux:sidebar>
 
     {{-- =====================================================
          PAGE CONTENT
