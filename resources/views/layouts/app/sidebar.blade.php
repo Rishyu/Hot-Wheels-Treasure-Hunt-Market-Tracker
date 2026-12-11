@@ -1,36 +1,40 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="light">
     <head>
         @include('partials.head')
+
+        <style>
+            [x-cloak] {
+                display: none !important;
+            }
+        </style>
     </head>
 
-    <body class="min-h-screen bg-slate-100 text-zinc-900">
+    <body
+        class="min-h-screen bg-slate-100 text-zinc-900"
+        x-data="{ mobileMenuOpen: false }"
+    >
 
         {{-- =========================================================
-             MAIN SIDEBAR
+             DESKTOP SIDEBAR
         ========================================================== --}}
         <flux:sidebar
             sticky
-            collapsible="mobile"
-            class="mobile-sidebar border-e border-zinc-200 bg-white text-zinc-900"
+            class="hidden lg:flex border-e border-zinc-200 bg-white"
         >
+
             <flux:sidebar.header>
                 <x-app-logo
                     :sidebar="true"
                     href="{{ route('dashboard') }}"
                     wire:navigate
                 />
-
-                {{-- Close button on mobile --}}
-                <flux:sidebar.collapse class="lg:hidden" />
             </flux:sidebar.header>
 
 
-            {{-- =====================================================
-                 MAIN NAVIGATION
-            ====================================================== --}}
             <flux:sidebar.nav>
 
+                {{-- Navigation --}}
                 <flux:sidebar.group
                     :heading="__('Navigation')"
                     class="grid"
@@ -57,9 +61,7 @@
                 </flux:sidebar.group>
 
 
-                {{-- =================================================
-                     ADMIN NAVIGATION
-                ================================================== --}}
+                {{-- Administrator --}}
                 @if(auth()->user()?->role === 'administrator')
 
                     <flux:sidebar.group
@@ -104,9 +106,7 @@
                 @endif
 
 
-                {{-- =================================================
-                     ACCOUNT
-                ================================================== --}}
+                {{-- Account --}}
                 <flux:sidebar.group
                     :heading="__('Account')"
                     class="grid mt-4"
@@ -136,7 +136,6 @@
             <flux:spacer />
 
 
-            {{-- Desktop account menu --}}
             <x-desktop-user-menu
                 class="hidden lg:block"
                 :name="auth()->user()->name"
@@ -147,33 +146,53 @@
 
 
         {{-- =========================================================
-             MOBILE TOP HEADER
+             MOBILE HEADER
         ========================================================== --}}
         <flux:header
             class="lg:hidden border-b border-blue-700 !bg-blue-600 !text-white"
         >
 
-            {{-- Hamburger --}}
-            <flux:sidebar.toggle
-                class="lg:hidden !size-11 !text-white cursor-pointer"
-                icon="bars-2"
-                inset="left"
+            {{-- Custom hamburger button --}}
+            <button
+                type="button"
+                @click="mobileMenuOpen = true"
+                class="flex size-11 items-center justify-center text-white"
                 aria-label="Open navigation menu"
-            />
+            >
+                <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke-width="1.8"
+                    stroke="currentColor"
+                    class="size-7"
+                >
+                    <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        d="M3.75 6.75h16.5M3.75 12h16.5M3.75 17.25h16.5"
+                    />
+                </svg>
+            </button>
+
 
             <flux:spacer />
 
-            {{-- Logo --}}
+
             <x-app-logo
                 href="{{ route('dashboard') }}"
                 wire:navigate
             />
 
+
             <flux:spacer />
 
 
             {{-- Mobile user dropdown --}}
-            <flux:dropdown position="bottom" align="end">
+            <flux:dropdown
+                position="bottom"
+                align="end"
+            >
 
                 <flux:profile
                     :name="auth()->user()->name"
@@ -185,6 +204,7 @@
                 <flux:menu>
 
                     <div class="px-3 py-2">
+
                         <div class="font-semibold text-zinc-900">
                             {{ auth()->user()->name }}
                         </div>
@@ -192,7 +212,9 @@
                         <div class="text-sm text-zinc-500">
                             {{ auth()->user()->email }}
                         </div>
+
                     </div>
+
 
                     <flux:menu.separator />
 
@@ -245,6 +267,7 @@
                         >
                             {{ __('Log out') }}
                         </flux:menu.item>
+
                     </form>
 
                 </flux:menu>
@@ -254,9 +277,297 @@
         </flux:header>
 
 
+
+        {{-- =========================================================
+             CUSTOM MOBILE HAMBURGER DRAWER
+        ========================================================== --}}
+        <div
+            x-cloak
+            x-show="mobileMenuOpen"
+            class="fixed inset-0 z-[100] lg:hidden"
+            role="dialog"
+            aria-modal="true"
+        >
+
+            {{-- Dark overlay --}}
+            <div
+                class="absolute inset-0 bg-black/40"
+                @click="mobileMenuOpen = false"
+            ></div>
+
+
+            {{-- Drawer --}}
+            <div
+                x-show="mobileMenuOpen"
+                x-transition:enter="transition ease-out duration-200"
+                x-transition:enter-start="-translate-x-full"
+                x-transition:enter-end="translate-x-0"
+                x-transition:leave="transition ease-in duration-150"
+                x-transition:leave-start="translate-x-0"
+                x-transition:leave-end="-translate-x-full"
+                class="absolute inset-y-0 left-0 w-[82%] max-w-sm overflow-y-auto bg-white shadow-xl"
+            >
+
+                {{-- Drawer header --}}
+                <div
+                    class="flex items-center justify-between border-b border-zinc-200 px-5 py-4"
+                >
+
+                    <x-app-logo
+                        href="{{ route('dashboard') }}"
+                        wire:navigate
+                    />
+
+                    <button
+                        type="button"
+                        @click="mobileMenuOpen = false"
+                        class="flex size-10 items-center justify-center rounded-lg text-zinc-900 hover:bg-zinc-100"
+                        aria-label="Close navigation menu"
+                    >
+                        <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                            stroke-width="1.8"
+                            stroke="currentColor"
+                            class="size-6"
+                        >
+                            <path
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                d="M6 18 18 6M6 6l12 12"
+                            />
+                        </svg>
+                    </button>
+
+                </div>
+
+
+
+                <nav class="px-5 py-6">
+
+                    {{-- =================================================
+                         NAVIGATION
+                    ================================================== --}}
+                    <div>
+
+                        <p
+                            class="mb-3 text-sm font-semibold uppercase tracking-wide text-zinc-500"
+                        >
+                            Navigation
+                        </p>
+
+
+                        <a
+                            href="{{ route('dashboard') }}"
+                            wire:navigate
+                            @click="mobileMenuOpen = false"
+                            class="mb-2 flex items-center gap-3 rounded-lg px-3 py-3 text-base font-semibold
+                                {{ request()->routeIs('dashboard')
+                                    ? 'bg-amber-50 text-amber-700'
+                                    : 'text-zinc-900 hover:bg-zinc-100' }}"
+                        >
+                            <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                fill="none"
+                                viewBox="0 0 24 24"
+                                stroke-width="1.8"
+                                stroke="currentColor"
+                                class="size-5"
+                            >
+                                <path
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    d="m2.25 12 8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75"
+                                />
+                            </svg>
+
+                            Dashboard
+                        </a>
+
+
+                        <a
+                            href="{{ route('cars.index') }}"
+                            wire:navigate
+                            @click="mobileMenuOpen = false"
+                            class="flex items-center gap-3 rounded-lg px-3 py-3 text-base font-semibold
+                                {{ request()->routeIs('cars.*')
+                                    ? 'bg-amber-50 text-amber-700'
+                                    : 'text-zinc-900 hover:bg-zinc-100' }}"
+                        >
+                            <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                fill="none"
+                                viewBox="0 0 24 24"
+                                stroke-width="1.8"
+                                stroke="currentColor"
+                                class="size-5"
+                            >
+                                <path
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    d="m21 21-4.35-4.35m1.35-5.4a6.75 6.75 0 1 1-13.5 0 6.75 6.75 0 0 1 13.5 0Z"
+                                />
+                            </svg>
+
+                            Browse Cars
+                        </a>
+
+                    </div>
+
+
+
+                    {{-- =================================================
+                         ADMINISTRATOR
+                    ================================================== --}}
+                    @if(auth()->user()?->role === 'administrator')
+
+                        <div class="mt-8">
+
+                            <p
+                                class="mb-3 text-sm font-semibold uppercase tracking-wide text-zinc-500"
+                            >
+                                Administrator
+                            </p>
+
+
+                            <a
+                                href="{{ route('admin.index') }}"
+                                wire:navigate
+                                @click="mobileMenuOpen = false"
+                                class="block rounded-lg px-3 py-3 text-base font-semibold
+                                    {{ request()->routeIs('admin.index')
+                                        ? 'bg-amber-50 text-amber-700'
+                                        : 'text-zinc-900 hover:bg-zinc-100' }}"
+                            >
+                                Admin Dashboard
+                            </a>
+
+
+                            <a
+                                href="{{ route('admin.cars.index') }}"
+                                wire:navigate
+                                @click="mobileMenuOpen = false"
+                                class="block rounded-lg px-3 py-3 text-base font-semibold
+                                    {{ request()->routeIs('admin.cars.*')
+                                        ? 'bg-amber-50 text-amber-700'
+                                        : 'text-zinc-900 hover:bg-zinc-100' }}"
+                            >
+                                Car Management
+                            </a>
+
+
+                            <a
+                                href="{{ route('admin.pricing.index') }}"
+                                wire:navigate
+                                @click="mobileMenuOpen = false"
+                                class="block rounded-lg px-3 py-3 text-base font-semibold
+                                    {{ request()->routeIs('admin.pricing.*')
+                                        ? 'bg-amber-50 text-amber-700'
+                                        : 'text-zinc-900 hover:bg-zinc-100' }}"
+                            >
+                                Pricing Approvals
+                            </a>
+
+
+                            <a
+                                href="{{ route('admin.logs.index') }}"
+                                wire:navigate
+                                @click="mobileMenuOpen = false"
+                                class="block rounded-lg px-3 py-3 text-base font-semibold
+                                    {{ request()->routeIs('admin.logs.*')
+                                        ? 'bg-amber-50 text-amber-700'
+                                        : 'text-zinc-900 hover:bg-zinc-100' }}"
+                            >
+                                Error Logs
+                            </a>
+
+                        </div>
+
+                    @endif
+
+
+
+                    {{-- =================================================
+                         ACCOUNT
+                    ================================================== --}}
+                    <div class="mt-8">
+
+                        <p
+                            class="mb-3 text-sm font-semibold uppercase tracking-wide text-zinc-500"
+                        >
+                            Account
+                        </p>
+
+
+                        <a
+                            href="{{ route('profile.edit') }}"
+                            wire:navigate
+                            @click="mobileMenuOpen = false"
+                            class="block rounded-lg px-3 py-3 text-base font-semibold
+                                {{ request()->routeIs('profile.edit')
+                                    ? 'bg-amber-50 text-amber-700'
+                                    : 'text-zinc-900 hover:bg-zinc-100' }}"
+                        >
+                            Profile & Favorites
+                        </a>
+
+
+                        <a
+                            href="{{ route('security.edit') }}"
+                            wire:navigate
+                            @click="mobileMenuOpen = false"
+                            class="block rounded-lg px-3 py-3 text-base font-semibold
+                                {{ request()->routeIs('security.edit')
+                                    ? 'bg-amber-50 text-amber-700'
+                                    : 'text-zinc-900 hover:bg-zinc-100' }}"
+                        >
+                            Security & Password
+                        </a>
+
+                    </div>
+
+
+
+                    {{-- Logout --}}
+                    <div class="mt-8 border-t border-zinc-200 pt-5">
+
+                        <form
+                            method="POST"
+                            action="{{ route('logout') }}"
+                        >
+                            @csrf
+
+                            <button
+                                type="submit"
+                                class="w-full rounded-lg px-3 py-3 text-left text-base font-semibold text-zinc-900 hover:bg-zinc-100"
+                                data-test="logout-button"
+                            >
+                                Log out
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </nav>
+
+            </div>
+
+        </div>
+
+
+
+        {{-- =========================================================
+             PAGE CONTENT
+        ========================================================== --}}
         {{ $slot }}
 
 
+
+        {{-- =========================================================
+             TOASTS
+        ========================================================== --}}
         @persist('toast')
             <flux:toast.group>
                 <flux:toast />
@@ -265,51 +576,6 @@
 
 
         @fluxScripts
-
-        <style>
-        /*
-        |--------------------------------------------------------------------------
-        | MOBILE SIDEBAR TEXT FIX
-        |--------------------------------------------------------------------------
-        */
-
-        /* Every Flux sidebar/nav item */
-        [data-flux-navlist-item],
-        [data-flux-navlist-item] span,
-        [data-flux-navlist-item] div,
-        [data-flux-navlist-item] svg {
-            color: #18181b !important;
-        }
-
-        /* Links/buttons inside navigation */
-        [data-flux-navlist] a,
-        [data-flux-navlist] button,
-        [data-flux-navlist] a span,
-        [data-flux-navlist] button span,
-        [data-flux-navlist] a svg,
-        [data-flux-navlist] button svg {
-            color: #18181b !important;
-        }
-
-        /* Group headings: Navigation / Administrator / Account */
-        [data-flux-navlist-group] {
-            color: #52525b !important;
-        }
-
-        [data-flux-navlist-group] span,
-        [data-flux-navlist-group] button {
-            color: #52525b !important;
-        }
-
-        /* Current page stays orange */
-        [data-flux-navlist-item][data-current],
-        [data-flux-navlist-item][aria-current="page"],
-        [data-flux-navlist-item][data-current] *,
-        [data-flux-navlist-item][aria-current="page"] * {
-            color: #b45309 !important;
-            font-weight: 600 !important;
-        }
-    </style>
 
     </body>
 </html>
