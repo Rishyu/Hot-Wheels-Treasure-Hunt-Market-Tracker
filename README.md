@@ -1,284 +1,569 @@
 # Hot Wheels Treasure Hunt Market Tracker
 
-A web application for tracking **Hot Wheels Treasure Hunt (TH)** and **Super Treasure Hunt (STH)** vehicles, including collector accounts, saved favorites, vehicle information, and future market price tracking.
+A full-stack web application for Hot Wheels collectors to research, track, and manage **Treasure Hunt (TH)** and **Super Treasure Hunt (STH)** vehicles and their market prices.
 
-This project is being developed as a capstone project using **Laravel**, **Livewire**, and **Fortify**.
+The application was developed as a **COMP 10202 Capstone Project at Mohawk College**.
+
+## Live Application
+
+**Live Site:**  
+https://hot-wheels-treasure-hunt-market-tracker.onrender.com
+
+The production application is deployed on **Render** and uses a **PostgreSQL database hosted through Supabase**.
 
 ---
 
 ## Project Overview
 
-The Hot Wheels Treasure Hunt Market Tracker is designed to help Hot Wheels collectors search, organize, and eventually track the market value of Treasure Hunt and Super Treasure Hunt vehicles.
+The Hot Wheels Treasure Hunt Market Tracker provides collectors with a centralized system for researching Treasure Hunt and Super Treasure Hunt Hot Wheels vehicles.
 
-Collectors will be able to:
+Collectors can browse vehicle information, search and filter the catalog, save favorites, submit market pricing information, and view administrator-approved pricing data.
 
-* Create and manage an account
-* Search Hot Wheels vehicles
-* View vehicle information
-* Save vehicles to a personal favorites list
-* View historical market pricing
-* Filter vehicles by year, series, model, and category
+Administrators are provided with additional tools for managing vehicles, reviewing submitted pricing information, maintaining data accuracy, and reviewing application error logs.
 
-Administrators will have additional permissions to manage application data.
+The application supports both desktop and mobile devices and includes automated functional, API, security, and accessibility testing.
 
 ---
 
-## Technology Stack
+# Main Features
 
-* **PHP 8.5**
-* **Laravel 13**
-* **Livewire**
-* **Laravel Fortify**
-* **Blade**
-* **SQLite / MySQL**
-* **HTML**
-* **CSS**
-* **JavaScript**
-* **Git / GitHub**
-* **Postman**
-* **Newman**
-* **PHPUnit / Laravel Testing**
+## Collector Features
+
+Registered collectors can:
+
+- Create an account
+- Log in and log out
+- Reset their password
+- Update their username and email address
+- Change their password
+- Browse Hot Wheels vehicles
+- Search vehicles by model name
+- Search vehicles by series
+- Filter vehicles by release year
+- Filter vehicles by TH or STH category
+- Sort vehicles by release year
+- Sort vehicles by average approved market price
+- View detailed vehicle information
+- View administrator-approved pricing information
+- Save vehicles to favorites
+- Remove vehicles from favorites
+- View saved favorites from their profile
+- Submit market pricing information for administrator review
 
 ---
 
-# Current Development Status
+## Administrator Features
 
-## Milestone 1
+Administrator accounts can access all collector features in addition to:
 
-Milestone 1 focuses on implementing the foundation of the application, including authentication, collector account management, favorites, administrator authorization, and testing.
+- Administrator dashboard
+- Add new Hot Wheels vehicles
+- Edit existing vehicle information
+- Delete vehicle records
+- View pending pricing submissions
+- Approve submitted prices
+- Reject submitted prices
+- View application error logs
+- Maintain the official approved market pricing data
 
-### Completed Features
+Administrative routes are protected using role-based middleware.
 
-#### User Registration
+Collectors attempting to access administrator-only areas receive a **403 Forbidden** response.
 
-Collectors can create an account using:
+---
 
-* Username
-* Email address
-* Password
-* Password confirmation
+# Vehicle Search, Filtering and Sorting
 
-New users automatically receive the role:
+The vehicle catalog supports advanced searching and filtering.
+
+Users can search or filter by:
+
+- Model name
+- Series name
+- Release year
+- Category
+  - TH
+  - STH
+
+Vehicles can also be sorted by:
+
+- Newest release year
+- Oldest release year
+- Lowest average approved price
+- Highest average approved price
+
+Average market price calculations use only pricing records that have been approved by an administrator.
+
+---
+
+# Pricing Workflow
+
+Collectors can submit pricing information for a vehicle.
+
+Each submission contains:
+
+- Vehicle
+- Price
+- Currency
+- Submission date
+- Source type
+- Submitting collector
+
+New collector submissions are assigned a pending status until reviewed by an administrator.
+
+Administrators can then:
+
+1. View the pending submission
+2. Approve the submission
+3. Reject the submission
+
+Approved pricing records become part of the market pricing information displayed to collectors.
+
+The system validates pricing data to prevent:
+
+- Negative prices
+- Missing currency
+- Future submission dates
+- Duplicate pricing entries
+
+---
+
+# User Roles
+
+The application contains two primary roles.
+
+| Role | Access |
+| --- | --- |
+| Collector | Vehicle browsing, search, filters, favorites, profile management and pricing submissions |
+| Administrator | All collector functionality plus vehicle CRUD, pricing moderation and error-log access |
+
+Newly registered users automatically receive the **collector** role.
+
+Administrator functionality is protected using custom Laravel middleware.
+
+---
+
+# Technology Stack
+
+## Backend
+
+- PHP 8.5
+- Laravel 13
+- Laravel Fortify
+- Livewire 4
+- Flux UI 2
+- Blade
+- Eloquent ORM
+
+## Frontend
+
+- HTML
+- CSS
+- JavaScript
+- Tailwind CSS 4
+- Livewire
+- Flux UI
+- Vite
+
+## Database
+
+### Development
+
+- SQLite
+
+### Production
+
+- PostgreSQL
+- Supabase
+
+## Deployment
+
+- Render
+- Docker
+- Apache
+- Automatic HTTPS
+
+## Testing
+
+- PHPUnit / Laravel Testing
+- Cypress
+- Postman
+- Newman
+- OWASP ZAP
+- Google Lighthouse / PageSpeed Insights
+
+## Version Control
+
+- Git
+- GitHub
+
+---
+
+# Database Design
+
+The project uses a relational database.
+
+Important application tables include:
+
+## Users
+
+Stores registered collectors and administrators.
+
+Important fields include:
+
+- ID
+- Username
+- Email
+- Password hash
+- Role
+- Email verification information
+
+---
+
+## Cars
+
+Stores Hot Wheels vehicle information.
+
+Each vehicle contains:
+
+- Unique car ID
+- Model name
+- Series name
+- Release year
+- Category
+- Description
+- Image
+
+Categories include:
 
 ```text
-collector
-```
-
-User accounts support the following roles:
-
-```text
-collector
-administrator
+TH
+STH
 ```
 
 ---
 
-#### User Authentication
+## Price Submissions
 
-The application currently supports:
+Stores pricing information submitted by collectors.
 
-* Registration
-* Login
-* Logout
-* Password reset
-* Email verification
-* Password confirmation
+Each submission is associated with:
 
-Laravel Fortify is used to manage authentication functionality.
-
----
-
-#### User Roles
-
-A `role` field has been added to the `users` table.
-
-Available roles currently include:
-
-```text
-collector
-administrator
-```
-
-Newly registered users receive the `collector` role by default.
+- A vehicle
+- A submitting user
+- Price
+- Currency
+- Submission date
+- Source type
+- Approval status
 
 ---
 
-#### Collector Profile Management
+## Approved Prices
 
-Collectors can update their profile information.
+Stores pricing records that have been reviewed and accepted by an administrator.
 
-Current profile fields include:
-
-* Username
-* Email address
-
-When a collector changes their email address, the application resets the email verification status so the new email address can be verified.
-
-The application also keeps the user's `name` field synchronized with the username.
+Only approved pricing information is used for official market price calculations.
 
 ---
 
-#### Password Management
+## Favorites
 
-Collectors can securely update their password.
+A many-to-many relationship connects users and vehicles.
 
-Password validation uses Laravel's default password requirements.
+This allows:
 
-The password system requires:
-
-* Current password validation
-* New password
-* Password confirmation
+- One collector to favorite multiple vehicles
+- One vehicle to be favorited by multiple collectors
 
 ---
 
-## Saved Favorites
+## Administrative Actions
 
-Collectors can save Hot Wheels vehicles to their profile.
-
-A many-to-many relationship is used between:
-
-```text
-users
-cars
-```
-
-through a favorites pivot table.
-
-Example vehicles currently used during development include:
-
-* Bone Shaker
-* Twin Mill
-* Batmobile
-* Porsche 935
-* Mazda 787B
-
-A collector can have multiple favorite vehicles, and a vehicle can be favorited by multiple collectors.
+Administrator activity is recorded to support moderation accountability and pricing review.
 
 ---
 
-## Administrator Access
+# Security
+
+Security controls were implemented as part of the project requirements.
+
+## SQL Injection Protection
+
+Database queries use Laravel's Eloquent ORM and query parameterization.
+
+Automated tests verify that SQL injection payloads do not bypass vehicle search logic.
+
+---
+
+## Cross-Site Scripting Protection
+
+Blade output escaping and application validation are used to prevent unsafe script execution.
+
+Automated XSS tests verify that script payloads are escaped rather than executed.
+
+---
+
+## Password Security
+
+Passwords are stored using Laravel's secure password hashing system.
+
+Plain-text passwords are never stored in the database.
+
+Automated tests verify that registered passwords are hashed.
+
+---
+
+## Login Rate Limiting
+
+Repeated invalid authentication attempts are rate limited.
+
+This reduces the risk of brute-force login attacks.
+
+---
+
+## Role-Based Authorization
 
 Administrator functionality is protected using custom middleware.
 
-The middleware verifies that the authenticated user has the:
-
-```text
-administrator
-```
-
-role.
-
-Non-administrator users attempting to access administrator routes receive:
-
-```text
-403 Forbidden
-```
-
-This prevents collectors from accessing protected administrative functionality.
+Collectors cannot access administrator routes.
 
 ---
 
-# Testing
+## HTTPS
 
-Testing is an important part of the project and is being implemented alongside application development.
+The production application is served through HTTPS on Render.
 
-## Laravel Automated Tests
-
-Tests have been created for:
-
-* User registration
-* Login
-* Logout
-* Password validation
-* Email validation
-* Password management
-* Profile management
-* Role assignment
-* Authentication
-* Email verification
-* Password confirmation
-* Password reset
-* Collector favorites
-* Administrator authorization
-
-Authentication tests are currently passing.
+Sensitive information is encrypted during transmission.
 
 ---
 
-## API Testing
+## Security Headers
 
-Postman is being used to test application endpoints.
+The application sends additional HTTP security headers, including:
 
-The project contains:
+- Content-Security-Policy
+- X-Frame-Options
+- X-Content-Type-Options
+- Referrer-Policy
+
+---
+
+## Error Handling
+
+Application errors are handled without exposing internal stack traces or database information to users.
+
+Errors are logged for administrative review.
+
+---
+
+## OWASP ZAP
+
+OWASP ZAP was used to perform automated security scanning.
+
+The project was tested for common web vulnerabilities including:
+
+- SQL injection
+- Cross-Site Scripting
+- Insecure HTTP behavior
+- Security header configuration
+
+No successful SQL injection or XSS attack was identified during project security testing.
+
+---
+
+# Accessibility and Responsive Design
+
+Accessibility testing was performed against the project's WCAG-related requirements.
+
+The application supports:
+
+- Desktop layouts
+- Mobile layouts
+- Responsive navigation
+- Hamburger navigation on smaller displays
+- 200% browser text resizing
+- Accessible color contrast
+- Responsive forms and cards
+
+Final PageSpeed/Lighthouse results included:
+
+| Category | Score |
+| --- | ---: |
+| Performance | 100 |
+| Accessibility | 100 |
+| Best Practices | 100 |
+| SEO | 92 |
+
+The interface was also manually verified at **200% browser zoom** without loss of required functionality.
+
+---
+
+# Automated Testing
+
+Testing was performed throughout development rather than being postponed until the end of the project.
+
+The final regression suite includes Laravel, Cypress and Newman tests.
+
+## Laravel / PHPUnit
+
+Run:
+
+```bash
+php artisan test
+```
+
+Final result:
+
+```text
+91 tests passed
+233 assertions
+0 failures
+```
+
+Laravel automated testing covers functionality including:
+
+- Registration
+- Login
+- Logout
+- Password reset
+- Email validation
+- Password hashing
+- Profile management
+- Password management
+- User roles
+- Administrator authorization
+- Vehicle browsing
+- Search
+- Filtering
+- Sorting
+- Favorites
+- Pricing submissions
+- Pricing validation
+- Pricing approval
+- Pricing rejection
+- Vehicle CRUD
+- Database relationships
+- Error handling
+- Error logging
+- SQL injection protection
+- XSS protection
+- Login rate limiting
+
+---
+
+## Cypress Front-End Testing
+
+Cypress tests cover complete browser workflows from Milestones 1–3.
+
+Run all Cypress tests:
+
+```bash
+npx cypress run
+```
+
+Final result:
+
+```text
+Milestone 1:  5 / 5 passed
+Milestone 2: 10 / 10 passed
+Milestone 3: 17 / 17 passed
+
+Total: 32 / 32 passed
+0 failures
+```
+
+Cypress testing includes:
+
+- Collector login
+- Invalid login
+- Profile viewing
+- Profile updating
+- Favorites
+- Vehicle searching
+- Vehicle filtering
+- Vehicle details
+- Pricing submissions
+- Administrator authorization
+- Administrator dashboard
+- Vehicle create/edit/delete
+- Pricing approval
+- Pricing rejection
+- Security headers
+- XSS protection
+- Safe 404 handling
+- Login rate limiting
+- Advanced search
+- Advanced filters
+- Year sorting
+- Price sorting
+- Combined filters
+- Clear-filter functionality
+
+---
+
+## Postman and Newman API Testing
+
+Postman collections are stored in:
 
 ```text
 tests/Postman/
 ```
 
-Current Postman files include:
-
-```text
-Hot Wheels Market Tracker.postman_collection.json
-Hot Wheels Local.postman_environment.json
-```
-
-Milestone 1 API tests can also be executed using **Newman**.
-
-Example:
+The final Milestone 2 regression collection can be executed using:
 
 ```bash
-newman run "tests/Postman/Hot Wheels Market Tracker - Milestone 1.postman_collection.json" \
--e "tests/Postman/Hot Wheels Local.postman_environment.json"
+npx newman run "tests/Postman/Hot Wheels Market Tracker - Milestone 2.postman_collection.json" \
+-e "tests/Postman/Hot Wheels Local - Milestone 2.postman_environment.json" \
+--env-var "base_url=http://127.0.0.1:8000"
 ```
 
-The Milestone 1 Postman/Newman tests are currently passing.
-
----
-
-## Front-End Testing
-
-Milestone 1 also includes front-end testing for important collector workflows.
-
-Testing covers functionality such as:
-
-* Registration
-* Login
-* Profile management
-* Password management
-* Favorites
-* Protected administrator functionality
-
----
-
-# Current Git Milestone History
-
-The project was developed incrementally using separate commits for major features and tests.
-
-Recent Milestone 1 development includes:
+Final Newman result:
 
 ```text
-test: add milestone 1 frontend tests
-test: add milestone 1 API tests
-feat: restrict administrator functionality
-feat: add collector favorites list
-test: verify collector password management
-feat: add collector profile management
-test: add collector authentication validation tests
-feat: customize collector registration
-feat: add username and user roles
-chore: initialize Laravel Livewire project
+23 requests
+23 test scripts
+46 assertions
+0 failures
 ```
 
-Development for Milestone 1 is being maintained on:
+The API regression workflow verifies:
 
-```text
-milestone-1
-```
+- Collector registration
+- Vehicle search
+- Vehicle filtering
+- Vehicle details
+- Adding favorites
+- Removing favorites
+- Invalid pricing rejection
+- Valid pricing submission
+- Collector administrator-access restriction
+- Collector logout
+- Administrator login
+- Administrator dashboard
+- Pending pricing retrieval
+- Pricing approval
+- Pricing rejection
+- Vehicle creation
+- Vehicle editing
+- Vehicle deletion
+- Administrative error-log access
 
 ---
 
-# Installation
+# Local Installation
+
+## Requirements
+
+Before running the application locally, install:
+
+- PHP 8.3 or newer
+- Composer
+- Node.js
+- npm
+- SQLite or another supported Laravel database
+
+---
 
 ## 1. Clone the Repository
 
@@ -286,7 +571,7 @@ milestone-1
 git clone https://github.com/Rishyu/Hot-Wheels-Treasure-Hunt-Market-Tracker.git
 ```
 
-Move into the project directory:
+Move into the project:
 
 ```bash
 cd Hot-Wheels-Treasure-Hunt-Market-Tracker
@@ -310,7 +595,7 @@ npm install
 
 ---
 
-## 4. Create Environment File
+## 4. Create the Environment File
 
 ```bash
 cp .env.example .env
@@ -318,7 +603,7 @@ cp .env.example .env
 
 ---
 
-## 5. Generate Application Key
+## 5. Generate the Laravel Application Key
 
 ```bash
 php artisan key:generate
@@ -326,13 +611,15 @@ php artisan key:generate
 
 ---
 
-## 6. Configure Database
+## 6. Configure the Database
 
-Update the database configuration inside:
+For local SQLite development, ensure the SQLite database exists:
 
-```text
-.env
+```bash
+touch database/database.sqlite
 ```
+
+Configure `.env` as required for the local database.
 
 Then run:
 
@@ -340,7 +627,7 @@ Then run:
 php artisan migrate
 ```
 
-Optional development data can be generated using:
+Optional development data can be created using:
 
 ```bash
 php artisan db:seed
@@ -348,18 +635,26 @@ php artisan db:seed
 
 ---
 
-## 7. Start the Application
+## 7. Build Front-End Assets
 
-Start Laravel:
+For a production-style build:
 
 ```bash
-php artisan serve
+npm run build
 ```
 
-Start the frontend development server:
+For frontend development:
 
 ```bash
 npm run dev
+```
+
+---
+
+## 8. Start Laravel
+
+```bash
+php artisan serve
 ```
 
 The application will normally be available at:
@@ -370,149 +665,256 @@ http://127.0.0.1:8000
 
 ---
 
-# Running Tests
+# Running Tests Locally
 
-Run Laravel tests:
+## Laravel
 
 ```bash
 php artisan test
 ```
 
-Run a specific test:
+---
+
+## Cypress
+
+Start Laravel first:
 
 ```bash
-php artisan test --filter=RegistrationTest
+php artisan serve
 ```
 
-Run Postman/Newman tests:
+Then in another terminal:
 
 ```bash
-newman run "tests/Postman/Hot Wheels Market Tracker - Milestone 1.postman_collection.json" \
--e "tests/Postman/Hot Wheels Local.postman_environment.json"
+npx cypress run
+```
+
+To use the Cypress graphical interface:
+
+```bash
+npx cypress open
 ```
 
 ---
 
-# Project Structure
+## Newman
 
-Important project areas include:
+```bash
+npx newman run "tests/Postman/Hot Wheels Market Tracker - Milestone 2.postman_collection.json" \
+-e "tests/Postman/Hot Wheels Local - Milestone 2.postman_environment.json" \
+--env-var "base_url=http://127.0.0.1:8000"
+```
+
+---
+
+# Production Deployment
+
+The production application is deployed using **Render**.
+
+Production architecture:
+
+```text
+GitHub
+   |
+   v
+Render
+   |
+   +-- Docker
+   |
+   +-- Apache / PHP
+   |
+   +-- Laravel 13
+   |
+   v
+Supabase PostgreSQL
+```
+
+The Docker production environment:
+
+1. Installs frontend dependencies
+2. Builds frontend assets
+3. Installs production Composer dependencies
+4. Configures PHP and Apache
+5. Runs Laravel migrations
+6. Optimizes Laravel
+7. Starts the web server
+
+The application is available at:
+
+https://hot-wheels-treasure-hunt-market-tracker.onrender.com
+
+---
+
+# Important Environment Variables
+
+Production credentials and secrets must **never** be committed to GitHub.
+
+The application uses environment variables such as:
+
+```text
+APP_ENV
+APP_KEY
+APP_URL
+APP_DEBUG
+
+DB_CONNECTION
+DB_HOST
+DB_PORT
+DB_DATABASE
+DB_USERNAME
+DB_PASSWORD
+DB_SSLMODE
+
+SESSION_SECURE_COOKIE
+```
+
+Sensitive values must only be configured through the local `.env` file or the production hosting environment.
+
+---
+
+# Important Project Structure
 
 ```text
 app/
 ├── Actions/
+├── Concerns/
 ├── Http/
+│   ├── Controllers/
 │   └── Middleware/
-├── Livewire/
 ├── Models/
-│   ├── User.php
-│   └── Car.php
+└── Providers/
+
+bootstrap/
+└── app.php
+
+config/
+└── livewire.php
 
 database/
 ├── factories/
 ├── migrations/
 └── seeders/
 
+docker/
+└── start.sh
+
+public/
+├── build/
+└── images/
+
 resources/
 ├── css/
 ├── js/
 └── views/
 
+routes/
+├── web.php
+└── settings.php
+
 tests/
 ├── Feature/
 ├── Unit/
 └── Postman/
+
+cypress/
+└── e2e/
+
+Dockerfile
+composer.json
+package.json
+README.md
 ```
 
 ---
 
-# Current Models
+# Main Application Routes
 
-## User
+## Collector
 
-The `User` model currently supports:
+```text
+/dashboard
+/cars
+/cars/{car}
+/profile
+/settings/security
+```
 
-* Username
-* Email
-* Password
-* Role
-* Email verification
-* Password management
-* Favorites relationship
-* Two-factor authentication support
-* Passkey authentication support
+## Administrator
 
----
+```text
+/admin
+/admin/cars
+/admin/cars/create
+/admin/pricing
+/admin/logs
+```
 
-## Car
-
-The `Car` model represents Hot Wheels vehicles.
-
-Development vehicle data currently includes fields such as:
-
-* Model name
-* Series
-* Year
-* Category
-
-Future versions will expand the car model to support market price information and price history.
+Administrator routes require an authenticated account with the administrator role.
 
 ---
 
-# Planned Features
+# Project Requirements Status
 
-Future development will include:
+The completed application includes the major functional and non-functional requirements proposed for the capstone project.
 
-* Hot Wheels vehicle search
-* Search by model
-* Search by year
-* Search by series
-* Filter by Treasure Hunt category
-* TH and STH identification
-* Vehicle detail pages
-* Market price tracking
-* Historical price data
-* Price history charts
-* Collector dashboard
-* Improved favorites management
-* Administrator dashboard
-* Vehicle management
-* Market data management
-* Responsive mobile interface
+| Area | Status |
+| --- | --- |
+| User registration | ✅ Complete |
+| Login / Logout | ✅ Complete |
+| Password reset | ✅ Complete |
+| Collector role | ✅ Complete |
+| Administrator role | ✅ Complete |
+| Role-based authorization | ✅ Complete |
+| Profile management | ✅ Complete |
+| Password management | ✅ Complete |
+| Favorites | ✅ Complete |
+| Relational database | ✅ Complete |
+| Vehicle data management | ✅ Complete |
+| Vehicle search | ✅ Complete |
+| Series search | ✅ Complete |
+| Year filtering | ✅ Complete |
+| TH/STH filtering | ✅ Complete |
+| Year sorting | ✅ Complete |
+| Approved-price sorting | ✅ Complete |
+| Vehicle details | ✅ Complete |
+| Collector price submission | ✅ Complete |
+| Pricing validation | ✅ Complete |
+| Administrator pricing approval | ✅ Complete |
+| Administrator pricing rejection | ✅ Complete |
+| Administrator vehicle CRUD | ✅ Complete |
+| Administrator error logs | ✅ Complete |
+| SQL injection protection | ✅ Complete |
+| XSS protection | ✅ Complete |
+| Password hashing | ✅ Complete |
+| HTTPS | ✅ Complete |
+| Login rate limiting | ✅ Complete |
+| Responsive mobile interface | ✅ Complete |
+| WCAG contrast testing | ✅ Complete |
+| 200% resize support | ✅ Complete |
+| Automated Laravel testing | ✅ Complete |
+| Automated Cypress testing | ✅ Complete |
+| Automated Postman/Newman testing | ✅ Complete |
+| OWASP ZAP security testing | ✅ Complete |
+| Production deployment | ✅ Complete |
 
 ---
 
-# User Roles
+# Future Improvements
 
-| Role          | Access                                                         |
-| ------------- | -------------------------------------------------------------- |
-| Collector     | Profile, favorites, vehicle browsing and collector features    |
-| Administrator | Collector features plus protected administrative functionality |
+Possible future extensions include:
 
----
+- Automated external marketplace price collection
+- Additional historical pricing analytics
+- Price trend charts
+- Collector notifications and watchlists
+- More detailed vehicle statistics
+- Image upload and image-management tools
+- Additional Hot Wheels categories
+- Collector-to-collector data sharing
+- More advanced reporting and analytics
+- Dedicated automated CI/CD test workflows
 
-# Milestone 1 Status
-
-| Feature                  | Status     |
-| ------------------------ | ---------- |
-| Registration             | ✅ Complete |
-| Login                    | ✅ Complete |
-| Logout                   | ✅ Complete |
-| Password Reset           | ✅ Complete |
-| Email Verification       | ✅ Complete |
-| Username Support         | ✅ Complete |
-| User Roles               | ✅ Complete |
-| Collector Profile        | ✅ Complete |
-| Password Management      | ✅ Complete |
-| Saved Favorites          | ✅ Complete |
-| Administrator Protection | ✅ Complete |
-| Laravel Automated Tests  | ✅ Complete |
-| Postman API Tests        | ✅ Complete |
-| Newman Testing           | ✅ Complete |
-| Front-End Tests          | ✅ Complete |
-| Vehicle Search           | 🚧 Planned |
-| Price Tracking           | 🚧 Planned |
-| Price History            | 🚧 Planned |
-| Admin Dashboard          | 🚧 Planned |
+These features are outside the required scope of the completed capstone project.
 
 ---
 
@@ -520,9 +922,7 @@ Future development will include:
 
 GitHub:
 
-```text
 https://github.com/Rishyu/Hot-Wheels-Treasure-Hunt-Market-Tracker
-```
 
 ---
 
@@ -530,16 +930,47 @@ https://github.com/Rishyu/Hot-Wheels-Treasure-Hunt-Market-Tracker
 
 **Rishyu Babariya**
 
-Software Development – Computer Systems Technology
-
+Computer Systems Technology – Software Development  
 Mohawk College
 
 ---
 
-## Project Status
+# Project Status
 
-**Milestone 1 foundation completed.**
+## ✅ Capstone Development Complete
 
-The project currently has a working authentication and collector account system, role-based authorization, collector profile management, saved favorites, and automated testing.
+The Hot Wheels Treasure Hunt Market Tracker has completed development, deployment, security testing, accessibility testing, and final automated regression testing.
 
-Development will continue with the core Hot Wheels market tracking functionality.
+Final verification results:
+
+```text
+Laravel / PHPUnit
+91 tests passed
+233 assertions
+
+Cypress
+32 / 32 tests passed
+
+Postman / Newman
+23 requests
+46 assertions
+0 failures
+
+Lighthouse / PageSpeed
+Performance: 100
+Accessibility: 100
+Best Practices: 100
+
+Production Deployment
+Live on Render
+HTTPS enabled
+PostgreSQL production database
+```
+
+---
+
+## Disclaimer
+
+This project is an educational capstone application and is not affiliated with, endorsed by, or sponsored by Mattel, Inc.
+
+Hot Wheels, Treasure Hunt, Super Treasure Hunt, and related names and trademarks belong to their respective owners.
